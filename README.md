@@ -38,6 +38,8 @@ Start with the [mapping status](docs/bmc-mapping-status.md),
 [semantics ledger](docs/opcode-semantics-ledger.md) and
 [research queue](docs/research-queue.md). Historical results and their original
 limitations remain in the [work log](docs/work-log.md).
+Platform notes on other BMC instruments: [JUNO-D](docs/juno-d-hardware-and-firmware.md),
+[V-STAGE](docs/v-stage-hardware-and-firmware.md).
 
 ## Quickstart without vendor artifacts
 
