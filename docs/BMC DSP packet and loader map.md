@@ -7,12 +7,13 @@ silicon execution and safe loading remain unproved, with no new DSP profile.
 
 See [current mapping status](bmc-mapping-status.md) for consolidated coverage and
 remaining gates. Later checkpoints complete the offline FDRV arithmetic chain
-and selected ARM parameter/control paths; the DSP subset remains 18 exact profiles.
+and selected ARM parameter/control paths; the DSP subset was 18 exact profiles at that checkpoint (20 since W5, 2026-11-19).
 
 2026-11-09, extended 2026-11-10 and 2026-11-11. Follow-up to **BMC DSP ISA**, **BMC chips**, and **Fantom-0 research**.
 Target: Fantom-0 v1.08, especially Fantom-07; local ZENOLOGY arm64 implementation as a
-comparison. This is static interoperability research. No firmware was installed, no
-instrument was accessed, and no program has been tested on a BMC.
+comparison. This is static interoperability research. At the time of writing no firmware was installed and no
+instrument was accessed. Since 2026-11-12 custom CORE1 ARM code has run on bmc0
+([fantom-core1-flash-trial](fantom-core1-flash-trial.md)); no DSP program of ours has run on a render DSP.
 
 **Result:** the available evidence now supports a deterministic packet decoder, the
 control-word/payload split, explicitly sized coefficient decoding, voice-side image

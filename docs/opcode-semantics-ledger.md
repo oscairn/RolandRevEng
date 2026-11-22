@@ -164,8 +164,8 @@ unchanged register/alias provenance is required instead of matching equal expres
 | `3074`, `2d64/0c3b`, remaining oscillator forms | [Oscillator comparison](oscillator-layout-candidates.md#cross-context-reuse-of-3074) finds 119 short `3074` contexts and literal/store bindings. The `2d64/0c3b` extension owner and oscillator recurrence remain open |
 | `ff70/ff71/ff75` and entry wrappers | Stock mutability/placement is mapped; safe standalone execution and universal stop/run meanings are not proved |
 
-The [label-target writer](label-target-encoding-study.md) independently proves
-byte-target right-shift-by-one before counted program-field writes. Five parent
+The [label-target writer](label-target-encoding-study.md) is cited for
+byte-target right-shift-by-one (cited from that study, not reproduced here) before counted program-field writes. Five parent
 words match this scaling, but no counted descriptor binds those words to the
 candidate controls. This is host-manager encoding evidence, not admission of
 `00aN` or a CALL/RETURN execution rule.
