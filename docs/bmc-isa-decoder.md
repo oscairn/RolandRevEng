@@ -9,7 +9,7 @@ Our own implementation: `tools/bmc_isa.py`, tests `tests/test_bmc_isa.py`, probe
 The word fields, unit semantics, class templates and silicon numerics are **findings of an
 external study** of the same chip family: the SYSTEM-8/SYSTEM-1 work at
 <https://github.com/enorrmann/roland-plugout-reveng>, measured on those instruments. That
-repository has no license. We used its facts only. None of its code, text, decoded Roland code,
+repository had no license when this was written (it carries the MIT License since 2026-11-21). We used its facts only. None of its code, text, decoded Roland code,
 disassembly or containers were copied, and nothing from it was executed. Each fact is restated
 in our own code and words, and each is graded by what our evidence shows:
 

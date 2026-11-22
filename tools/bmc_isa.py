@@ -3,7 +3,8 @@
 Where the facts come from. The word fields, unit semantics, class templates and the chip's
 number handling below are FINDINGS of an external study of the same chip family (the
 SYSTEM-8/SYSTEM-1 work in github.com/enorrmann/roland-plugout-reveng, measured on those units).
-That repository has no license: none of its code or text is used here. The facts were
+That repository had no license when this was written (it carries the MIT License since
+2026-11-21): none of its code or text is used here. The facts were
 re-expressed in our own code and each is graded by what OUR evidence says about it
 (docs/bmc-isa-decoder.md has the list, and how each fact was checked):
 
