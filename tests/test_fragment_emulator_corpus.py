@@ -3,6 +3,7 @@ from copy import deepcopy
 from functools import lru_cache
 import hashlib
 import importlib.util
+import math
 import os
 from pathlib import Path
 import sys
@@ -85,8 +86,8 @@ def tail_case(fragment, values):
     coefficients = dict(zip(fragment['coefficient_slots'], (dry, wet, post, master)))
     io = {0x2016: left, 0x2017: right}
     # Direct channel equations from the native polynomial proof, not interpreter code.
-    mix_left = left*dry + wet_left*wet
-    mix_right = right*dry + wet_right*wet
+    mix_left = math.fma(left, dry, wet_left*wet)   # native order (docs/bmc-shape-interpreter.md)
+    mix_right = math.fma(right, dry, wet_right*wet)
     after = [
         [left, None, None, dry, None, None, None, None],
         [left, wet_left, None, dry, None, None, None, wet],
@@ -104,10 +105,11 @@ def allpass_case(fragment, values):
     data = dict(zip(fragment['sources'], values))
     previous, stage0, stage1, stage2, output, copy = fragment['targets']
     # Unrolled recurrence independently established by all twelve native stores.
-    u0 = a + (b-x)*k
-    u1 = b + (c-u0)*k
-    u2 = c + (d-u1)*k
-    u3 = d + (e-u2)*k
+    # Rounding as in Roland's native code: a + fma(-x, k, b*k) (docs/bmc-shape-interpreter.md).
+    u0 = a + math.fma(-x, k, b*k)
+    u1 = b + math.fma(-u0, k, c*k)
+    u2 = c + math.fma(-u1, k, d*k)
+    u3 = d + math.fma(-u2, k, e*k)
     assert len(set((x, u0, u1, u2, u3))) == 5
     after = [
         [x, a, None, None, None, None, None, None],

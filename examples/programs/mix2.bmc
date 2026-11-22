@@ -1,0 +1,10 @@
+; Two-input mix with literals: out_L = in_L*0.6180339887 + in_R*(-0.2718281828).
+; (out_R = in_R + in_R*kb is a by-product of the add packet.)
+.equ s0 d:10
+.equ s1 d:11
+ld.p0.p4                io:16, io:17
+mul.lit.p2p6            #0.6180339887, #-0.2718281828   ; p2 = p0*ka, p6 = p4*kb
+st.p2.p6                s0, s1
+ld.p0.p1.p2             s0, s0, s1                      ; p0 = L*ka, p2 = R*kb
+add.p0p2.p4p6.st.p0.p4  d:12, d:13                      ; p0 += p2 (stores take the old p0, p4)
+st.p0.p4                io:18, io:19

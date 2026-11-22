@@ -1,0 +1,24 @@
+; "Hello sine" at a fixed 440 Hz: sine.bmc with its increment from a literal instead of
+; coefficient c:1, so nothing outside the program sets the pitch. The first four packets
+; make the constant: p2 = p0*0, p2 = inc - |p2| (inc = 2-byte literal 0.073333740234375,
+; 440.0024 Hz at 48 kHz), d:42 <- p2. Then sine.bmc with d:42 in place of c:1.
+ld.p0.p4                        d:40, d:41
+3407.2410.cfe2.4fe4             #0.0, d:40, d:41               ; p2 = p0*0
+2c06.1400.6510.2e92             #0.0, #0.073333740234375       ; p2 = inc - |p2|
+st.p2.p6                        d:42, d:43                     ; d:42 <- inc
+ld.p4.p5.p6                     d:42, d:31, d:33
+fma.p5.p4.quarter
+wrap.p5
+st.p5.p5                        d:30, d:32
+ld.p0.p4                        d:32, d:33
+3407.2410.cfe2.4fe4             #1.69384765625, d:34, d:33     ; p2 = p*k
+2c06.1400.6510.2e92             #0.0, #2.20703125              ; p2 = c - |p2|  (p6 = p4*0)
+st.p2.p6                        d:35, d:36
+ld.p0.p4                        d:35, d:38                     ; cubic profile, packets 1..6
+3407.2410.cfe2.4fe4             #4.046875, d:38, d:37
+2c06.1400.6510.2e92             #3.0, #3.63671875
+2c05.1c42.5504.6f90             #3.0
+2e05.1440.5d46.0fe0             d:39
+5f08.2410.5544.9fe2.4fe4        #3.0, io:18, d:38              ; out <- y
+ld.p0.p4                        io:18, d:38                    ; p0 = y (read back from io:18)
+st.p0.p0                        $60e0, $60e1                   ; y also to IOMD 60e0/60e1: stock DSP0 stores 60e0..60ef, a stock DSP1 test program its L/R pair
