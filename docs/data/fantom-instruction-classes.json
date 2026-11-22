@@ -1,0 +1,1966 @@
+{
+ "date": "2026-11-21",
+ "source": {
+  "firmware": "v1.08",
+  "images": {
+   "b0c1a.bin": {
+    "packets": 36793,
+    "segments": 377,
+    "sha256": "6d95449ae2a2df48fb60f8b69da6bf8c7198611255b63d59081ba5bdf5263154"
+   },
+   "b1c1a.bin": {
+    "packets": 12176,
+    "segments": 34,
+    "sha256": "c8d150b9cfe13d8e091ed5f3d79786d084bdb7a6ae6d360582f32d5d223268bd"
+   }
+  },
+  "segments_not_tiled": 0,
+  "isa_url": "https://github.com/enorrmann/roland-plugout-reveng",
+  "isa_license": "MIT",
+  "isa_ref": "83ead8f92d3f9cf5fedfbb57a543dadcc9cc11c2",
+  "isa_sha256": "bf0b84ca26f7e271eacb1c7a01b2989c321470be14de0583784c7b00482d9b7d"
+ },
+ "summary": {
+  "packets": 48969,
+  "classes_seen": 237,
+  "classes_in_external": 129,
+  "classes_missing_from_external": 108,
+  "packets_in_missing_classes": 2457,
+  "share_in_missing_classes": 5.02,
+  "external_classes": 139,
+  "external_classes_not_seen": 10,
+  "by_status": {
+   "EXACT": {
+    "classes": 32,
+    "packets": 28925
+   },
+   "shape known": {
+    "classes": 102,
+    "packets": 17730
+   },
+   "unknown": {
+    "classes": 103,
+    "packets": 2314
+   }
+  },
+  "missing_by_status": {
+   "EXACT": {
+    "classes": 5,
+    "packets": 143
+   },
+   "shape known": {
+    "classes": 0,
+    "packets": 0
+   },
+   "unknown": {
+    "classes": 103,
+    "packets": 2314
+   }
+  },
+  "packets_graded_exact": 17150
+ },
+ "whole_corpus": {
+  "packets": 61334,
+  "classes_seen": 251,
+  "classes_in_external": 130,
+  "classes_missing_from_external": 121
+ },
+ "classes": [
+  {
+   "cls": 0,
+   "packets": 4601,
+   "share": 9.396,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 96,
+   "packets": 3672,
+   "share": 7.499,
+   "status": "EXACT",
+   "exact_packets": 2265,
+   "in_external": true
+  },
+  {
+   "cls": 72,
+   "packets": 2447,
+   "share": 4.997,
+   "status": "EXACT",
+   "exact_packets": 1266,
+   "in_external": true
+  },
+  {
+   "cls": 240,
+   "packets": 2366,
+   "share": 4.832,
+   "status": "EXACT",
+   "exact_packets": 2022,
+   "in_external": true
+  },
+  {
+   "cls": 344,
+   "packets": 1973,
+   "share": 4.029,
+   "status": "EXACT",
+   "exact_packets": 1075,
+   "in_external": true
+  },
+  {
+   "cls": 64,
+   "packets": 1868,
+   "share": 3.815,
+   "status": "EXACT",
+   "exact_packets": 877,
+   "in_external": true
+  },
+  {
+   "cls": 192,
+   "packets": 1763,
+   "share": 3.6,
+   "status": "EXACT",
+   "exact_packets": 809,
+   "in_external": true
+  },
+  {
+   "cls": 80,
+   "packets": 1705,
+   "share": 3.482,
+   "status": "EXACT",
+   "exact_packets": 328,
+   "in_external": true
+  },
+  {
+   "cls": 160,
+   "packets": 1697,
+   "share": 3.465,
+   "status": "EXACT",
+   "exact_packets": 817,
+   "in_external": true
+  },
+  {
+   "cls": 88,
+   "packets": 1489,
+   "share": 3.041,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 168,
+   "packets": 1395,
+   "share": 2.849,
+   "status": "EXACT",
+   "exact_packets": 1072,
+   "in_external": true
+  },
+  {
+   "cls": 216,
+   "packets": 1171,
+   "share": 2.391,
+   "status": "EXACT",
+   "exact_packets": 308,
+   "in_external": true
+  },
+  {
+   "cls": 416,
+   "packets": 1102,
+   "share": 2.25,
+   "status": "EXACT",
+   "exact_packets": 771,
+   "in_external": true
+  },
+  {
+   "cls": 704,
+   "packets": 1092,
+   "share": 2.23,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 760,
+   "packets": 1080,
+   "share": 2.205,
+   "status": "EXACT",
+   "exact_packets": 825,
+   "in_external": true
+  },
+  {
+   "cls": 368,
+   "packets": 1010,
+   "share": 2.063,
+   "status": "EXACT",
+   "exact_packets": 695,
+   "in_external": true
+  },
+  {
+   "cls": 568,
+   "packets": 826,
+   "share": 1.687,
+   "status": "EXACT",
+   "exact_packets": 800,
+   "in_external": true
+  },
+  {
+   "cls": 296,
+   "packets": 799,
+   "share": 1.632,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 496,
+   "packets": 704,
+   "share": 1.438,
+   "status": "EXACT",
+   "exact_packets": 448,
+   "in_external": true
+  },
+  {
+   "cls": 960,
+   "packets": 666,
+   "share": 1.36,
+   "status": "EXACT",
+   "exact_packets": 513,
+   "in_external": true
+  },
+  {
+   "cls": 488,
+   "packets": 650,
+   "share": 1.327,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 136,
+   "packets": 609,
+   "share": 1.244,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 128,
+   "packets": 586,
+   "share": 1.197,
+   "status": "EXACT",
+   "exact_packets": 566,
+   "in_external": true
+  },
+  {
+   "cls": 232,
+   "packets": 563,
+   "share": 1.15,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 184,
+   "packets": 528,
+   "share": 1.078,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 624,
+   "packets": 507,
+   "share": 1.035,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 224,
+   "packets": 482,
+   "share": 0.984,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1472,
+   "packets": 444,
+   "share": 0.907,
+   "status": "EXACT",
+   "exact_packets": 347,
+   "in_external": true
+  },
+  {
+   "cls": 392,
+   "packets": 442,
+   "share": 0.903,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 176,
+   "packets": 399,
+   "share": 0.815,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 272,
+   "packets": 393,
+   "share": 0.803,
+   "status": "EXACT",
+   "exact_packets": 353,
+   "in_external": true
+  },
+  {
+   "cls": 352,
+   "packets": 360,
+   "share": 0.735,
+   "status": "EXACT",
+   "exact_packets": 56,
+   "in_external": true
+  },
+  {
+   "cls": 1474,
+   "packets": 349,
+   "share": 0.713,
+   "status": "EXACT",
+   "exact_packets": 328,
+   "in_external": true
+  },
+  {
+   "cls": 464,
+   "packets": 321,
+   "share": 0.656,
+   "status": "EXACT",
+   "exact_packets": 37,
+   "in_external": true
+  },
+  {
+   "cls": 1144,
+   "packets": 320,
+   "share": 0.653,
+   "status": "EXACT",
+   "exact_packets": 286,
+   "in_external": true
+  },
+  {
+   "cls": 360,
+   "packets": 300,
+   "share": 0.613,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 408,
+   "packets": 289,
+   "share": 0.59,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 280,
+   "packets": 285,
+   "share": 0.582,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 840,
+   "packets": 246,
+   "share": 0.502,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 736,
+   "packets": 234,
+   "share": 0.478,
+   "status": "EXACT",
+   "exact_packets": 22,
+   "in_external": true
+  },
+  {
+   "cls": 1368,
+   "packets": 233,
+   "share": 0.476,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 808,
+   "packets": 228,
+   "share": 0.466,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1248,
+   "packets": 227,
+   "share": 0.464,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 904,
+   "packets": 188,
+   "share": 0.384,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1146,
+   "packets": 165,
+   "share": 0.337,
+   "status": "EXACT",
+   "exact_packets": 150,
+   "in_external": true
+  },
+  {
+   "cls": 1328,
+   "packets": 157,
+   "share": 0.321,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1440,
+   "packets": 156,
+   "share": 0.319,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 320,
+   "packets": 155,
+   "share": 0.317,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 208,
+   "packets": 154,
+   "share": 0.314,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 600,
+   "packets": 143,
+   "share": 0.292,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 672,
+   "packets": 133,
+   "share": 0.272,
+   "status": "EXACT",
+   "exact_packets": 22,
+   "in_external": true
+  },
+  {
+   "cls": 144,
+   "packets": 129,
+   "share": 0.263,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1462,
+   "packets": 126,
+   "share": 0.257,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1494,
+   "packets": 126,
+   "share": 0.257,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 952,
+   "packets": 121,
+   "share": 0.247,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 920,
+   "packets": 120,
+   "share": 0.245,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1816,
+   "packets": 119,
+   "share": 0.243,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1216,
+   "packets": 117,
+   "share": 0.239,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1432,
+   "packets": 116,
+   "share": 0.237,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 400,
+   "packets": 112,
+   "share": 0.229,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1148,
+   "packets": 110,
+   "share": 0.225,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 752,
+   "packets": 107,
+   "share": 0.219,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 200,
+   "packets": 105,
+   "share": 0.214,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1464,
+   "packets": 105,
+   "share": 0.214,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1512,
+   "packets": 92,
+   "share": 0.188,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 832,
+   "packets": 91,
+   "share": 0.186,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 560,
+   "packets": 90,
+   "share": 0.184,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1416,
+   "packets": 85,
+   "share": 0.174,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1088,
+   "packets": 82,
+   "share": 0.167,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1576,
+   "packets": 82,
+   "share": 0.167,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1218,
+   "packets": 81,
+   "share": 0.165,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1438,
+   "packets": 70,
+   "share": 0.143,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1556,
+   "packets": 68,
+   "share": 0.139,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1478,
+   "packets": 67,
+   "share": 0.137,
+   "status": "EXACT",
+   "exact_packets": 28,
+   "in_external": false
+  },
+  {
+   "cls": 1466,
+   "packets": 65,
+   "share": 0.133,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1508,
+   "packets": 62,
+   "share": 0.127,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1136,
+   "packets": 61,
+   "share": 0.125,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1442,
+   "packets": 60,
+   "share": 0.123,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 288,
+   "packets": 51,
+   "share": 0.104,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 696,
+   "packets": 51,
+   "share": 0.104,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1520,
+   "packets": 51,
+   "share": 0.104,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1584,
+   "packets": 51,
+   "share": 0.104,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1552,
+   "packets": 49,
+   "share": 0.1,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1410,
+   "packets": 47,
+   "share": 0.096,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1444,
+   "packets": 47,
+   "share": 0.096,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 456,
+   "packets": 46,
+   "share": 0.094,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 616,
+   "packets": 46,
+   "share": 0.094,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 888,
+   "packets": 46,
+   "share": 0.094,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 784,
+   "packets": 44,
+   "share": 0.09,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 440,
+   "packets": 43,
+   "share": 0.088,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 720,
+   "packets": 43,
+   "share": 0.088,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 376,
+   "packets": 42,
+   "share": 0.086,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 744,
+   "packets": 42,
+   "share": 0.086,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1592,
+   "packets": 41,
+   "share": 0.084,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1378,
+   "packets": 39,
+   "share": 0.08,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1240,
+   "packets": 38,
+   "share": 0.078,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 432,
+   "packets": 37,
+   "share": 0.076,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 336,
+   "packets": 36,
+   "share": 0.074,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 576,
+   "packets": 35,
+   "share": 0.071,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1418,
+   "packets": 34,
+   "share": 0.069,
+   "status": "EXACT",
+   "exact_packets": 20,
+   "in_external": false
+  },
+  {
+   "cls": 1540,
+   "packets": 34,
+   "share": 0.069,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 728,
+   "packets": 33,
+   "share": 0.067,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1824,
+   "packets": 33,
+   "share": 0.067,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1826,
+   "packets": 33,
+   "share": 0.067,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 384,
+   "packets": 32,
+   "share": 0.065,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1476,
+   "packets": 32,
+   "share": 0.065,
+   "status": "EXACT",
+   "exact_packets": 14,
+   "in_external": true
+  },
+  {
+   "cls": 800,
+   "packets": 31,
+   "share": 0.063,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 480,
+   "packets": 30,
+   "share": 0.061,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 776,
+   "packets": 30,
+   "share": 0.061,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1194,
+   "packets": 30,
+   "share": 0.061,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1762,
+   "packets": 30,
+   "share": 0.061,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 944,
+   "packets": 29,
+   "share": 0.059,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1360,
+   "packets": 29,
+   "share": 0.059,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1104,
+   "packets": 28,
+   "share": 0.057,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1112,
+   "packets": 28,
+   "share": 0.057,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1192,
+   "packets": 28,
+   "share": 0.057,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1330,
+   "packets": 28,
+   "share": 0.057,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 152,
+   "packets": 27,
+   "share": 0.055,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1114,
+   "packets": 26,
+   "share": 0.053,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1392,
+   "packets": 26,
+   "share": 0.053,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1434,
+   "packets": 25,
+   "share": 0.051,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 328,
+   "packets": 24,
+   "share": 0.049,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 912,
+   "packets": 24,
+   "share": 0.049,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1186,
+   "packets": 24,
+   "share": 0.049,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1210,
+   "packets": 24,
+   "share": 0.049,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1554,
+   "packets": 24,
+   "share": 0.049,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 264,
+   "packets": 23,
+   "share": 0.047,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1244,
+   "packets": 23,
+   "share": 0.047,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 520,
+   "packets": 22,
+   "share": 0.045,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1436,
+   "packets": 22,
+   "share": 0.045,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1370,
+   "packets": 21,
+   "share": 0.043,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1408,
+   "packets": 21,
+   "share": 0.043,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1422,
+   "packets": 21,
+   "share": 0.043,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1094,
+   "packets": 20,
+   "share": 0.041,
+   "status": "EXACT",
+   "exact_packets": 20,
+   "in_external": false
+  },
+  {
+   "cls": 1394,
+   "packets": 19,
+   "share": 0.039,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 712,
+   "packets": 18,
+   "share": 0.037,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 792,
+   "packets": 18,
+   "share": 0.037,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1250,
+   "packets": 18,
+   "share": 0.037,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1776,
+   "packets": 18,
+   "share": 0.037,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 256,
+   "packets": 17,
+   "share": 0.035,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1090,
+   "packets": 17,
+   "share": 0.035,
+   "status": "EXACT",
+   "exact_packets": 5,
+   "in_external": false
+  },
+  {
+   "cls": 1296,
+   "packets": 17,
+   "share": 0.035,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1586,
+   "packets": 17,
+   "share": 0.035,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1050,
+   "packets": 16,
+   "share": 0.033,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1188,
+   "packets": 16,
+   "share": 0.033,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1458,
+   "packets": 16,
+   "share": 0.033,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1544,
+   "packets": 16,
+   "share": 0.033,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 472,
+   "packets": 15,
+   "share": 0.031,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 824,
+   "packets": 15,
+   "share": 0.031,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1140,
+   "packets": 15,
+   "share": 0.031,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1158,
+   "packets": 15,
+   "share": 0.031,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1300,
+   "packets": 15,
+   "share": 0.031,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1380,
+   "packets": 15,
+   "share": 0.031,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1412,
+   "packets": 14,
+   "share": 0.029,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 592,
+   "packets": 13,
+   "share": 0.027,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1546,
+   "packets": 13,
+   "share": 0.027,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 512,
+   "packets": 12,
+   "share": 0.025,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1190,
+   "packets": 12,
+   "share": 0.025,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1202,
+   "packets": 12,
+   "share": 0.025,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1220,
+   "packets": 12,
+   "share": 0.025,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1514,
+   "packets": 12,
+   "share": 0.025,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1522,
+   "packets": 12,
+   "share": 0.025,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1820,
+   "packets": 12,
+   "share": 0.025,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 544,
+   "packets": 11,
+   "share": 0.022,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1420,
+   "packets": 11,
+   "share": 0.022,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1468,
+   "packets": 11,
+   "share": 0.022,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 424,
+   "packets": 10,
+   "share": 0.02,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1116,
+   "packets": 10,
+   "share": 0.02,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1402,
+   "packets": 10,
+   "share": 0.02,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1414,
+   "packets": 10,
+   "share": 0.02,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 448,
+   "packets": 9,
+   "share": 0.018,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1076,
+   "packets": 9,
+   "share": 0.018,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1168,
+   "packets": 9,
+   "share": 0.018,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1756,
+   "packets": 9,
+   "share": 0.018,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1764,
+   "packets": 9,
+   "share": 0.018,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1770,
+   "packets": 9,
+   "share": 0.018,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1800,
+   "packets": 9,
+   "share": 0.018,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1064,
+   "packets": 8,
+   "share": 0.016,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1092,
+   "packets": 8,
+   "share": 0.016,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1138,
+   "packets": 8,
+   "share": 0.016,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1142,
+   "packets": 8,
+   "share": 0.016,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1154,
+   "packets": 8,
+   "share": 0.016,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1208,
+   "packets": 8,
+   "share": 0.016,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1362,
+   "packets": 8,
+   "share": 0.016,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1460,
+   "packets": 8,
+   "share": 0.016,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1470,
+   "packets": 8,
+   "share": 0.016,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1698,
+   "packets": 8,
+   "share": 0.016,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1428,
+   "packets": 7,
+   "share": 0.014,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1452,
+   "packets": 7,
+   "share": 0.014,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 664,
+   "packets": 6,
+   "share": 0.012,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1106,
+   "packets": 6,
+   "share": 0.012,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1320,
+   "packets": 6,
+   "share": 0.012,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1748,
+   "packets": 6,
+   "share": 0.012,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1818,
+   "packets": 6,
+   "share": 0.012,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 528,
+   "packets": 5,
+   "share": 0.01,
+   "status": "EXACT",
+   "exact_packets": 5,
+   "in_external": false
+  },
+  {
+   "cls": 864,
+   "packets": 5,
+   "share": 0.01,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1346,
+   "packets": 5,
+   "share": 0.01,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1496,
+   "packets": 5,
+   "share": 0.01,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1518,
+   "packets": 5,
+   "share": 0.01,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1548,
+   "packets": 5,
+   "share": 0.01,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1550,
+   "packets": 5,
+   "share": 0.01,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1594,
+   "packets": 5,
+   "share": 0.01,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1700,
+   "packets": 5,
+   "share": 0.01,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1728,
+   "packets": 5,
+   "share": 0.01,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1760,
+   "packets": 5,
+   "share": 0.01,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1772,
+   "packets": 5,
+   "share": 0.01,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 536,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1026,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1082,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1108,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1170,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1196,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1222,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1292,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1324,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1332,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1356,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1364,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1376,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1384,
+   "packets": 4,
+   "share": 0.008,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1404,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1424,
+   "packets": 4,
+   "share": 0.008,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1564,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1736,
+   "packets": 4,
+   "share": 0.008,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1740,
+   "packets": 4,
+   "share": 0.008,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1180,
+   "packets": 3,
+   "share": 0.006,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1738,
+   "packets": 3,
+   "share": 0.006,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 880,
+   "packets": 2,
+   "share": 0.004,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1498,
+   "packets": 2,
+   "share": 0.004,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1538,
+   "packets": 2,
+   "share": 0.004,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1588,
+   "packets": 2,
+   "share": 0.004,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1768,
+   "packets": 2,
+   "share": 0.004,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1100,
+   "packets": 1,
+   "share": 0.002,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1128,
+   "packets": 1,
+   "share": 0.002,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  },
+  {
+   "cls": 1242,
+   "packets": 1,
+   "share": 0.002,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1446,
+   "packets": 1,
+   "share": 0.002,
+   "status": "shape known",
+   "exact_packets": 0,
+   "in_external": true
+  },
+  {
+   "cls": 1562,
+   "packets": 1,
+   "share": 0.002,
+   "status": "unknown",
+   "exact_packets": 0,
+   "in_external": false
+  }
+ ]
+}
