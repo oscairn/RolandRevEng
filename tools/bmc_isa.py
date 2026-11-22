@@ -44,6 +44,9 @@ ORDER = (EXACT, CONSISTENT, EXTERNAL, CONFLICT, UNKNOWN)
 # T transfer, R reference, I immediate (external study, its template table; only the classes
 # that occur in our corpus are listed). The header's class field (bits 15..5) is a template
 # number, not a bit field.
+# These 130 templates equal the `layout` values of asm/isa.json in
+# github.com/enorrmann/roland-plugout-reveng (MIT License, Copyright (c) 2026 Emilio Norrmann;
+# the notice is in LICENSES/roland-plugout-reveng-MIT.txt).
 EXTERNAL_LAYOUTS = dict(item.split(':') for item in (
     '0: 40:MN 48:A 50:B 58:C 60:T 80:MMNN 88:MAN 90:MBN 98:MN a0:MTN a8:AA b0:AB b8:AC c0:AT c8:BB '
     'd8:BTR e0:CC e8:CT f0:TTRR 100:MMBNN 108:MMNN 110:MMTNN 118:MABN 120:MAN 128:MATN 140:MBTN '

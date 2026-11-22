@@ -139,3 +139,6 @@ The research includes firmware-derived interface descriptions and instruction
 templates; this license grants only rights held by the contributors and does not
 license Roland firmware, plugin binaries, samples, ROMs or trademarks.
 See [evidence boundaries](evidence/README.md) for what is kept outside the repository.
+The class templates in `tools/bmc_isa.py` marked as external come from
+<https://github.com/enorrmann/roland-plugout-reveng> under its
+[MIT License](LICENSES/roland-plugout-reveng-MIT.txt).
