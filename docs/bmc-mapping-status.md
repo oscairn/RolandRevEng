@@ -14,7 +14,7 @@ coverage, would produce a misleading percentage.
 | Area | What is mapped/documented | What remains |
 |---|---|---|
 | Packet/container structure | Deterministic parsing, control/payload split, sized literals/extensions; the original three-image corpus has 61,334 packets | Other contexts do not gain execution semantics from successful parsing |
-| Executable DSP subset | 19 exact sequence profiles, with constrained operands/resources and strict rejection of unsupported forms | General ALU/operand/extension decoding, branches/calls/returns, broader engines |
+| Executable DSP subset | 20 exact sequence profiles, with constrained operands/resources and strict rejection of unsupported forms. The 20th is the LINEDRIVE input-mix/store `line_input_mix_store` (`004..038`) | General ALU/operand/extension decoding, branches/calls/returns, broader engines |
 | FDRV arithmetic | 11 fragments, 1,692 composed bytes, 104 packets; native-policy stereo audio/ring/cache checks through wrap | Stock end/IO controls, silicon arithmetic/timing and a loadable wrapper |
 | Authored voices | Oscillator, stereo gain, filter and cubic shaping; shaped filtered voice 510 logical bytes, 39 packets | Hardware scheduling, voice allocation, physical state/routing and launch |
 | Placement/resource plans | Five Fantom placements and explicit owner/data/coefficient substitutions | General runtime allocator and safe whole-graph integration |
@@ -23,7 +23,7 @@ coverage, would produce a misleading percentage.
 | Host/boot access | Readable CORE1 receive/transmit routes, comparison firmware, bounded key/provider searches | Readable installed CORE0/host peer, any required key, verified external protocol |
 | Physical BMC behavior | No silicon execution/calibration in this research | Precision, saturation/rounding, pipeline latency, timing, aliases and real interrupt delivery |
 
-The 19 profiles are exact **instruction sequences**, not 19 universally decoded
+The 20 profiles are exact **instruction sequences**, not 20 universally decoded
 opcodes. Their arithmetic includes checked mix/MAC, allpass feedback,
 state-variable/history filters, clipping, cubic shaping and selected coefficient
 transfers. Context matters: identical control words can compute different results
@@ -36,7 +36,7 @@ references; that does not make their BMC packet programs fully emulated.
 The five Fantom layouts are relocations/owner placements of checked material.
 They are not five complete BMC maps or five independently emulated synth engines.
 The recent coefficient/mute/parameter checkpoints deepen ARM control coverage;
-they do not increase the 19 DSP execution profiles.
+they do not replace the DSP execution profiles; the LINEDRIVE input-mix study is the single step from 19 to 20.
 
 ## Evidence to start from
 
@@ -44,7 +44,7 @@ they do not increase the 19 DSP execution profiles.
 - [Supported code generation](supported-code-generation.md) and [semantics ledger](opcode-semantics-ledger.md): exact admitted forms and limits.
 - [Fragment emulator](fragment-emulator.md): functional execution boundary.
 - [OSC bias/add and fold](osc-bias-wrap-study.md): exact 52-byte profile, 42 stock bytes, four Fantom body matches and 8,460 private-native cutpoint checks; no universal word decoding or silicon calibration.
-- [Negative literal add ambiguity](negative-short-add-study.md): six native bias chains, 8,430 cutpoint checks and 13 Fantom neighborhood matches; two matching native adds per context prevent unique `5d52` admission, and four further Fantom uses retain unresolved headers.
+- [Negative literal add ambiguity](negative-short-add-study.md): six native bias chains, 8,430 cutpoint checks and 13 Fantom neighborhood matches; two matching native adds per context prevent unique `5d52` admission, and four further Fantom uses retain unresolved headers. The [ded4/maximum producer study](ded4-maximum-producer-study.md) pins the two stereo channel chains and a whole-callback bound (single shared `-.25`, exactly two adds): `5d52` is one of the two, but no source/port discriminant lands, so both addresses remain explicit candidates; the subset is now 20 via the LINEDRIVE input-mix profile, not `5d52`.
 - [Complete FDRV arithmetic](fdrv-cubic-waveshaping-study.md#complete-arithmetic-and-output-milestone-2026-11-11): comparison scope and preserved state.
 - [Authored filtered/shaped voice](original-bmc-filtered-voice.md): reusable components and explicit hardware gates.
 - [Fantom resource plans](fantom-voice-resource-plans.md): meaning of five placements.
@@ -75,3 +75,31 @@ Useful offline work can still recover new instruction contexts, upstream paramet
 producers and registered caller paths. Hardware will make precision, timing,
 entry/return and real transport questions much easier to test. Firmware-only
 agreement with a desktop reference cannot settle those silicon properties.
+
+## Goals, work packages and the evidence convention
+
+The studies name three goals. **G1**: custom sound engines and effects on the render DSPs.
+**G2**: knowing what the chip can and cannot do (instruction set, numerics, timing, memory,
+scheduling). **G3**: an emulator that runs our programs and stock DSP programs for testing.
+
+They also label the work packages of 2026-11-19: W1 [LINE tie inventory](line-mix-tie-inventory.md),
+W2 [5a/b1 families](5a-b1-operation-families-study.md), W3 [ded4/maximum producers](ded4-maximum-producer-study.md),
+W4 [condition profile](condition-profile-study.md), W5 [LINEDRIVE prefix](linedrive-prefix-study.md),
+W6 [call/return contract](call-return-contract-study.md).
+
+Evidence convention for every note here:
+
+- The words **verified**, **confirmed**, **independent** and **exact** may be used
+  only with the command that shows it and its output (or the output field) beside
+  them. Without both, write "not reproduced", "hypothesis" or "cited from <doc>".
+- A test that compares a function with itself proves nothing. A check is
+  independent only if it computes the result another way (for example by
+  executing the native instructions), and only if its inputs can tell the
+  candidate answers apart: show that at least one alternative gives a different
+  result, so the check can fail.
+- A citation must name a file that exists in this repository (or a URL).
+  `tools/check_citations.py` scans `docs/` and `README.md` for `tools/...`,
+  `tests/...`, `docs/...` paths and relative Markdown links and fails on a
+  missing one; `tests/test_check_citations.py` runs it with the test suite.
+- Counts come from the tool's own output, regenerated, never copied from another
+  doc.

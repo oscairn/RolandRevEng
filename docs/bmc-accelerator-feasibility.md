@@ -4,7 +4,7 @@
 could serve Oscairn as accelerators. Oscairn now runs on the instrument's i.MX8M Mini (four
 Cortex-A53 cores, 992 MiB as the kernel sees it). It draws only on existing research notes and
 tonight's measurements. No firmware was examined, no tool was run and no device was contacted.
-"The research" means `bmc-research/docs/` and the Roland notes in the Obsidian vault. Each claim
+"The research" means `RolandRevEng/docs/` and the Roland notes in the Obsidian vault. Each claim
 names its note and says how firmly that note established it: **measured** (seen on the unit),
 **static** (read from firmware or Roland's programs as files), **inferred**, or **guessed**.
 
@@ -139,14 +139,16 @@ does count:
   length and round-trip byte for byte. Packet length, control-word count and literal widths are
   understood (`BMC DSP packet and loader map.md`, `header-fields-study.md`). This is grammar,
   not meaning.
-- **Semantics (static, narrow).** 19 exact instruction *sequences* have checked meanings. Each
+- **Semantics (static, narrow).** 20 exact instruction *sequences* have checked meanings. Each
   is admitted only in its full context. Together they cover gain and mixing, multiply-accumulate,
   four-stage allpass, state-variable and history filters, clipping, cubic waveshaping, an
   oscillator fold and some coefficient transfers (`opcode-semantics-ledger.md`,
   `supported-code-generation.md`). For scale: in LINEDRIVE, the effect chosen as the next whole
-  program, 39 packets remain outside admission; FETDRIVE leaves 48
+  program, the `004..038` input-mix slice is admitted (20th) but the rest of the prefix
+  (`038..13e` first blocker `0x5562`) and the `232..242` suffix remain outside admission;
+  FETDRIVE leaves 48
   (`emulator-next-program-targets.md`). No complete stock effect executes yet.
-- **The emulator.** It is a functional packet-stepper for those 19 profiles, with memory and
+- **The emulator.** It is a functional packet-stepper for those 20 profiles, with memory and
   per-packet traces (`fragment-emulator.md`). Validation compares its output with equations
   derived *independently* from Roland's native desktop code (ZENOLOGY), on real stock fragments,
   every intermediate port value and store included (`fragment-emulator-validation.md`). One
@@ -308,7 +310,7 @@ borrowed from the BMC's unconfirmed 256-voice figure.
 
 **Read:**
 
-- `bmc-research`: `README.md`, `bmc-mapping-status.md`, `BMC DSP packet and loader map.md`
+- `RolandRevEng`: `README.md`, `bmc-mapping-status.md`, `BMC DSP packet and loader map.md`
   (all but its CORE0 section), `opcode-semantics-ledger.md`, `fragment-emulator.md`,
   `fragment-emulator-validation.md`, `fantom-voice-resource-plans.md`,
   `core1-task-context-and-host-peer.md`, `host-transport-study.md`,

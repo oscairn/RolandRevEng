@@ -10,7 +10,7 @@ The new checker verifies both native dependency chains, including the reused
 constant across compiler interleaving. Its numerical reference matches 8,430
 original ARM64 cutpoints. The Fantom image has 13 matching packet neighborhoods
 and four additional uses under an unresolved header. These results add no DSP
-execution profile; the subset remains at 19 exact sequences.
+execution profile; the subset remains at 20 exact sequences (the LINEDRIVE input-mix profile is the single step to 20).
 
 ## The corrected native candidates
 
@@ -123,3 +123,8 @@ clipped input reaches which functional port and account for coissued operations.
 The second native add is a stronger lead, not an admitted `P5 += literal` opcode.
 Silicon precision, latency, safe loading and engine entry/return remain separate
 hardware requirements.
+
+The [standalone maximum consumer follow-up](max-control-consumer-study.md) binds
+VMCP/SUST floor/bias/clip results to actual stores, with5,058 native cutpoint and
+whole-ring checks plus eight Fantom neighborhoods. It strengthens consumer
+evidence while retaining the missing input-port and mixed-header proof.

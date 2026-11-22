@@ -2,7 +2,10 @@
 
 The [OSC bias/wrap profile](osc-bias-wrap-study.md) adds `osc_bias_wrap` (52 bytes, six packets): three distinct sources and targets, fixed multiply/FMA/bias/fold order, and an explicit old-marker store. Example: `examples/osc-bias-wrap.json`. It adds no hardware wrapper or voice-planner allocation.
 
-The [mapping-status inventory](bmc-mapping-status.md) summarizes the current 19
+The [LINEDRIVE input-mix/store fragment](linedrive-prefix-study.md) is the **20th**
+exact profile (`line_input_mix_store`, `004..038`).
+
+The [mapping-status inventory](bmc-mapping-status.md) summarizes the current 20
 exact profiles. Recent ARM parameter/control checks add no instruction profile
 or safe hardware-entry guarantee.
 

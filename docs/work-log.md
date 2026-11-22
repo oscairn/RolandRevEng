@@ -2676,3 +2676,40 @@ lead and the failed check are preserved in ignored local/mixed-bias-layout.
 This documentation-only checkpoint checks Markdown links and whitespace. Native
 tests were not rerun; the prior23-test and8,430-cutpoint results remain explicitly
 attributed to179ebee. The full goal remains incomplete.
+
+## Standalone maximum consumer and store checkpoint (2026-11-11)
+
+Added max_control_study.py and tests for the known-family9450 contexts in VMCP
+and SUST. Constructor records bind their three-byte biases1/0 to actual double
+loads, and exact data records bind the output stores to fields a6/ca and cells3/6.
+Original zero and clip constants are checked through the compiler interleaving.
+The unknown incoming DSP port, preceding predicate and coissued long operation
+are explicitly excluded. No new opcode/profile or whole-packet replay is claimed.
+
+All5,058 native cutpoints pass:281 finite inputs, two contexts, three ring origins
+and three endpoints. Each call checks the complete2,048-cell ring and unchanged
+constructor context. Only the final cut may write its masked target. The original
+40-byte native tails supply arithmetic and stores; checked register-copy bridges
+provide the owned buffers and input ABI. The callback pointer graph is verified
+statically. Signed-zero normalization is explicit: Python max(-0.,0.) retains
+negative zero, while the original FMAXNM with +0 returns +0. VMCP's final stock
+output is constant1, so intermediate comparisons remain necessary. Stock bias0/1
+never exercises the lower-clamp selection; it is checked statically here.
+
+The Fantom scan matches eight complete consumer neighborhoods, four for each
+stock bias, out of44 control occurrences across377 segments /36,793 packets.
+The other36 control packets receive no inherited meaning. Structural relocated
+matches are not BMC execution. General source-port identity and mixed-header
+ded4/maximum effects remain the next arithmetic proof; the subset remains19
+exact execution profiles.
+
+Qwen's bounded scalar/test review returned in6.7 seconds. Its signed-zero claim
+was disproved by Python and original native execution, and its suggested negative
+test was already covered. No worker code was accepted. All14 focused maximum,
+negative-bias and limit-control tests pass in10.944 seconds; two pure tests pass
+without corpus and four skip. Input/context mutations, image identity, native
+arithmetic changes and a clobbered zero are rejected. Syntax, relative Markdown
+links and whitespace are checked; unrelated full audio/host suites were not
+repeated. Handoff and Roland notes include this follow-up. Markdown-only note
+writes retain expected hashes, backups and atomic replacement. The attention
+chime still fails with AudioQueueStart(-66680).

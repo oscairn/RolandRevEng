@@ -23,7 +23,7 @@ general assembler, BMC hardware driver or BMC firmware flasher.
   with matching plaintext CRCs. See [hardware results and reproduction](docs/fantom-core0-key-recovery.md).
   Recovered material and decrypted vendor binaries remain local and are not distributed.
 
-- A strict packet interpreter and constrained emitter support **19 exact sequence
+- A strict packet interpreter and constrained emitter support **20 exact sequence
   profiles**, with original oscillator/filter voice examples.
 - The complete FDRV arithmetic reference matches the pinned native callback's
   audio and persistent state in the documented tests. This is a software

@@ -24,3 +24,6 @@ __pycache__/
 # Working copies of personal vault notes are not repository deliverables.
 /docs/obsidian/
 /docs/obsidian-update.patch
+# Agent worktrees and local tool settings are machine-local, never repository content.
+/.claude/worktrees/
+/.claude/settings.local.json
