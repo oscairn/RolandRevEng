@@ -51,7 +51,10 @@ class SyntheticChecks(unittest.TestCase):
 class CorpusChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        import lib
+        try:
+            import lib
+        except FileNotFoundError:
+            raise unittest.SkipTest('Pinned local corpus required')
         from rvsdly_22b_23c_crosscheck import GROUP_22B, GROUP_23C
         cls.lib = lib
         cls.data = lib.Z
