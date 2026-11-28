@@ -1,0 +1,134 @@
+0	-
+1	TEMPO green
+2	TEMPO red
+3	tone1
+4	tone2
+5	tone3
+6	tone4
+7	tone5
+8	tone6
+9	tone7
+10	tone8
+11	tone9
+12	tone10
+13	tone11
+14	tone12
+15	tone13
+16	tone14
+17	tone15
+18	tone16
+19	play
+20	record
+21	padMode
+21	sampling
+22	padMode
+23	clipBoard
+24	bank
+25	hold
+26	osc
+27	amp
+28	fx
+29	lfo
+30	pattern
+31	group
+32	song
+33	trRec
+34	rhythmPattern
+35	param
+36	filterType
+37	LPF
+38	HPF
+39	BPF
+40	PKG
+41	WRITE
+42	masterFx
+43	motionalPad
+44	dawCtrl
+45	MENU
+46	sceneSelect
+47	sceneChain
+48	zoneView
+49	singleTone
+50	shift
+51	exit
+52	enter
+53	panLevel
+54	ctrl
+55	-
+56	assign
+57	-
+58	zone9to16
+59	zoneSelect
+60	split
+61	chordMemory
+62	arpeggio
+63	transpose
+64	octaveDown
+65	octaveUp
+66	slider button 1 green
+67	slider button 2 green
+68	slider button 3 green
+69	slider button 4 green
+70	slider button 5 green
+71	slider button 6 green
+72	slider button 7 green
+73	slider button 8 green
+74	slider button 1 red
+75	slider button 2 red
+76	slider button 3 red
+77	slider button 4 red
+78	slider button 5 red
+79	slider button 6 red
+80	slider button 7 red
+81	slider button 8 red
+82	S1
+83	S2
+84	pad red 1
+85	pad red 2
+86	pad red 3
+87	pad red 4
+88	pad red 5
+89	pad red 6
+90	pad red 7
+91	pad red 8
+92	pad red 9
+93	pad red 10
+94	pad red 11
+95	pad red 12
+96	pad red 13
+97	pad red 14
+98	pad red 15
+99	pad red 16
+100	pad green 1
+101	pad green 2
+102	pad green 3
+103	pad green 4
+104	pad green 5
+105	pad green 6
+106	pad green 7
+107	pad green 8
+108	pad green 9
+109	pad green 10
+110	pad green 11
+111	pad green 12
+112	pad green 13
+113	pad green 14
+114	pad green 15
+115	pad green 16
+116	pad blue 1
+117	pad blue 2
+118	pad blue 3
+119	pad blue 4
+120	pad blue 5
+121	pad blue 6
+122	pad blue 7
+123	pad blue 8
+124	pad blue 9
+125	pad blue 10
+126	pad blue 11
+127	pad blue 12
+128	pad blue 13
+129	pad blue 14
+130	pad blue 15
+131	pad blue 16
+131	pad blue 16
