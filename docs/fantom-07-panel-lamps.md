@@ -42,6 +42,7 @@ Lamps run from 1 to 131. Lamps 0, 55 and 57 light nothing; no lamp above 131 lit
 | 18 | ['tone16'] |
 | 19 | ['play'] |
 | 20 | ['record'] |
+| 21 | ['sampling'] |
 | 22 | ['padMode'] |
 | 23 | ['clipBoard'] |
 | 24 | ['bank'] |
@@ -103,9 +104,8 @@ Lamps run from 1 to 131. Lamps 0, 55 and 57 light nothing; no lamp above 131 lit
 | 82 | ['S1'] |
 | 83 | ['S2'] |
 
-Lamp 21 answered twice ("padMode" and "sampling") and lamp 22 also answered "padMode": the two
-lamps next to each other are one PAD MODE button and one SAMPLING button, and the walk did not
-settle which number is which (unresolved). Lamps 66 to 81 are the slider buttons: 66 to 73 green 1 to 8,
+Lamp 21 is SAMPLING and lamp 22 is PAD MODE: the walk answered lamp 21 twice ("padMode" and
+"sampling"), and lighting lamp 21 alone afterwards settled it (observed). Lamps 66 to 81 are the slider buttons: 66 to 73 green 1 to 8,
 74 to 81 red 1 to 8. Lamps 82 and 83 are S1 and S2.
 
 Pads: each of the 16 pads has three lamps, one per color channel (observed):
