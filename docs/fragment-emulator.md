@@ -1,8 +1,8 @@
 # Offline functional fragment emulator
 
-The [OSC bias/wrap checkpoint](osc-bias-wrap-study.md) adds a 52-byte exact profile with four native cutpoints, coissued old-marker storage and signed32 fold quirks. The subset now has 19 exact profiles; arbitrary operations and silicon numerics remain outside admission.
+The [OSC bias/wrap checkpoint](osc-bias-wrap-study.md) adds a 52-byte exact profile with four native cutpoints, coissued old-marker storage and signed32 fold quirks. The [LINEDRIVE input-mix/store profile](linedrive-prefix-study.md) is the **20th** exact profile (`line_input_mix_store`, the admitted `004..038` slice); arbitrary operations and silicon numerics remain outside admission.
 
-The [mapping-status inventory](bmc-mapping-status.md) separates the 19 executable
+The [mapping-status inventory](bmc-mapping-status.md) separates the 20 executable
 profiles, composed FDRV arithmetic and authored voices from a full BMC emulator.
 Recent parameter-dispatch checks execute ARM control code, not new DSP opcodes.
 
@@ -35,7 +35,7 @@ now exercise drive, wet, level and slope through independent native-policy
 envelopes while complete audio/ring/cache comparisons remain exact. Physical
 control timing and full EQ generation remain unverified.
 
-2026-11-11. `tools/bmc_emulator.py` executes logical packet bytes for eighteen checked profiles. Stereo input takes 10 bytes, the dry/wet tail
+2026-11-11. `tools/bmc_emulator.py` executes logical packet bytes for eighteen checked profiles. The later `line_input_mix_store` profile makes the subset **20**. Stereo input takes 10 bytes, the dry/wet tail
 has 60-byte and 80-byte forms, and the four-stage allpass takes 82 bytes. This is a packet-stepping functional model with memory and
 per-packet traces. A complete FDRV arithmetic reference now composes these profiles;
 cycle/bit-accurate BMC execution and device loading remain unverified. Native checks
@@ -273,6 +273,30 @@ the prefix uses the declared FMA policy while the fragment interpreter retains i
 binary64 operation policy. Actual parent cadence, warm state, hardware numeric/
 timing behavior and native-plugin audio equivalence remain unverified. The 48 kHz
 WAV grid is still a software output choice.
+
+### Admitted input-mix/store fragment (20th profile)
+
+`render_line_reference --fragment-mix` (parameter `fragment_mix=True`) replaces the
+direct `native_stereo_mix` oracle with execution of the exact `004..038`
+**`line_input_mix_store`** fragment (see [linedrive-prefix-study](linedrive-prefix-study.md)).
+It loads L/R, computes `L'=M*(L+R)+S*L` and `R'=M*(L+R)+S*R` with the native FMADD
+order, stores cells 1/2, and loads live C2 (float32) into port 5; `M`/`S` are the
+pinned field14/field24 default live literals (`0`/`1`), supplied through
+`native_literals` and validated against the stored literal bytes. With the default
+`mono=0, stereo=1` passthrough the fragment rendering is **bit-identical** to the
+previous oracle path through the allpass and dry/wet tails, so the fragment composes
+into the chain exactly. That default is a passthrough, so this rendering does not test
+the mix arithmetic. The arithmetic order is checked in the study instead: on inexact
+inputs where every alternative order differs, the emulator matches the oracle and the
+native instructions `2df888..2df8a4` executed on this CPU
+(`linedrive_prefix_study.py --execute-native`). The earlier `(M,S)=(1/2,1/4)` fixture
+used exact binary values and could not show an order.
+
+Fields `17`/`27` (the un-backreferenced second literal slots, equal to `14`/`24` in
+the pinned bytes) and the exact `2424`/`3467` per-control split are explicit
+unresolved notes within the admitted packet: the observable cells 1/2 match executed
+native instructions on the order cases, but the two controls re-derive a bit-identical right value so
+their individual arithmetic split is not independently resolvable.
 
 ## Direct native LINE callback
 

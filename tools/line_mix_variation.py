@@ -48,7 +48,37 @@ def scan(data, segments):
                                 length=segment[1],
                                 offset=offset, literals=packet_literals(stream, offset, words),
                                 following=following))
-    return dict(counts=dict(counts), matches=matches)
+    return dict(counts=dict(counts), matches=matches, ties=tie_inventory(matches))
+
+
+def tie_inventory(matches):
+    """Summarize whether the matched input-mix literal pair (and its successor
+    pair) are structurally tied or independently encoded across all matches.
+
+    The matched packet's two width-3 literals sit at fixed packet-relative
+    offsets +6/+9 in every instance (the mono-mix fields `14`/`17` in the LINE
+    layout); the successor holds the stereo-mix fields. Equality in every stock
+    default is not proof of a single tied parameter: any instance where the pair
+    differs would show the two fields are independently encoded DSP literals.
+    """
+    combos, unequal = {}, []
+    for m in matches:
+        mix = _width3pair(m.get('literals'))
+        succ = _width3pair(m.get('following', {}).get('literals'))
+        key = (tuple(sorted(mix or [('NA', 0.0)])), tuple(sorted(succ or [('NA', 0.0)])))
+        combos[key] = combos.get(key, 0) + 1
+        if mix is not None and mix[0][1] != mix[1][1]:
+            unequal.append(dict(descriptor=m['descriptor'], base=m['base'],
+                                offset=m['offset'], mix=mix, following=succ))
+    return dict(matches=len(matches), unequal=unequal,
+                combos=[[list(m), list(s), count] for (m, s), count in sorted(combos.items())])
+
+
+def _width3pair(literals):
+    """First two width-3 literal fields (packet-relative +6/+9, +9/+12)."""
+    fields = [(field['field'], field['value']) for field in (literals or [])
+              if field['width'] == 3][:2]
+    return fields if len(fields) == 2 else None
 
 
 def core_report(core, scan_segments=scan):

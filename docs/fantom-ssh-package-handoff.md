@@ -20,7 +20,7 @@ remote commands and a PTY (`/dev/pts/1`). No flash was performed for this test.
 
 ## Built and tested artifact
 
-Project-local ignored directory: `bmc-research/local/fantom-ssh/`.
+Project-local ignored directory: `RolandRevEng/local/fantom-ssh/`.
 
 * `dropbearmulti`: static PIE ARM64/musl executable, about 451 KiB.
 * Version: Dropbear 2026.94, official release source at
@@ -57,9 +57,9 @@ SSH was verified again independently afterward.
 From the project directory on the Mac:
 
 ```sh
-ssh -p 2222 -i bmc-research/local/fantom-ssh/client_ed25519 \
+ssh -p 2222 -i RolandRevEng/local/fantom-ssh/client_ed25519 \
   -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-  -o UserKnownHostsFile=bmc-research/local/fantom-ssh/known_hosts root@<keyboard-ip>
+  -o UserKnownHostsFile=RolandRevEng/local/fantom-ssh/known_hosts root@<keyboard-ip>
 ```
 
 ## Next agent: create the update package

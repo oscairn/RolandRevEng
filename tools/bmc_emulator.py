@@ -50,7 +50,8 @@ def execute_fragment(program: bytes, data: dict[int, float], coefficients: dict[
     if native_literals is not None:
         from bmc_dsp import encode_literal
         fields={'resample_drive_pair':(32,56,72),'cascaded_history_pair':(32,56,72,92,116,140),
-                'fdrv_output_pair':((38,114),66,78,98,148)}
+                'fdrv_output_pair':((38,114),66,78,98,148),
+                'line_input_mix_store':(0x10,0x20)}
         expected=fields.get(spec['kind'])
         if expected is None or not isinstance(native_literals,(list,tuple))or len(native_literals)!=len(expected):
             raise ValueError('Native literals require a checked resample/cascade/output coefficient list')
@@ -65,7 +66,8 @@ def execute_fragment(program: bytes, data: dict[int, float], coefficients: dict[
                                                 'state_variable_pair_with_output', 'state_variable_recombine_pair',
                                                 'state_variable_recombine_pair_with_output',
                                                 'state_variable_terminal_pair_with_output', 'resample_drive_pair',
-                                                'post_cubic_mix_pair','cascaded_history_pair','fdrv_output_pair')
+                                                'post_cubic_mix_pair','cascaded_history_pair','fdrv_output_pair',
+                                                'line_input_mix_store')
     if (native_coefficient_prefix or spec['kind'] in ('clipped_half_pair','osc_bias_wrap')) and not hasattr(math, 'fma'):
         raise ValueError('This native-reference profile requires Python 3.13+ math.fma')
     io_addresses = spec.get('input_addresses', DEFAULT_INPUT_ADDRESSES)
@@ -114,7 +116,7 @@ def execute_fragment(program: bytes, data: dict[int, float], coefficients: dict[
                 address = pool[index]
                 if port < 8:
                     next_ports[port] = load(address)
-                elif port in (8, 9, 10, 12, 13, 14, 15):
+                elif port in (8, 9, 10, 11, 12, 13, 14, 15):
                     if not 0 <= address < 0x800:
                         raise ValueError('Only data stores below 0x800 are supported')
                     writes[address] = old_value(port - 8)
@@ -257,16 +259,45 @@ def execute_fragment(program: bytes, data: dict[int, float], coefficients: dict[
             elif word in (0x080b, 0x490b, 0x0e0b) and pool:
                 destination = 4 if word == 0x490b else 0
                 form = word, pool[0]
+                # Roland's native instruction order (tests/test_bmc_interp.py NativeKernels runs
+                # the native kernels): dry/wet is fmul W*wet then fmadd L*dry + that; allpass is
+                # fmul b*k, fmsub that - x*k, fadd a + that.
                 if form == (0x080b, 0x13c0):
-                    value = old_value(0) * old_value(3) + old_value(1) * old_value(7)
+                    value = _fma(old_value(0), old_value(3), _finite(old_value(1) * old_value(7), 'Wet product'))
                 elif form == (0x490b, 0x53c0):
-                    value = old_value(4) * old_value(3) + old_value(5) * old_value(7)
+                    value = _fma(old_value(4), old_value(3), _finite(old_value(5) * old_value(7), 'Wet product'))
                 elif form == (0x0e0b, 0x22c1):
-                    value = old_value(1) + (old_value(2) - old_value(0)) * old_value(3)
+                    value = old_value(1) + _fma(-old_value(0), old_value(3),
+                                                _finite(old_value(2) * old_value(3), 'Allpass product'))
                 elif form == (0x0e0b, 0x12c2):
-                    value = old_value(2) + (old_value(1) - old_value(0)) * old_value(3)
+                    value = old_value(2) + _fma(-old_value(0), old_value(3),
+                                                _finite(old_value(1) * old_value(3), 'Allpass product'))
                 else:
                     raise ValueError('Unsupported long-operation extension')
+            elif spec['kind'] == 'line_input_mix_store' and word in (0x4822, 0x2424, 0x3467):
+                # LINEDRIVE mono/stereo input mix, native 2df894..2df8a4. M = field14
+                # default (constructor double at object 0x58), S = field24 default
+                # (object 0x78); both are validated live mix literals. The shared
+                # M*(L+R) intermediate is fused as fma(L,M,R*M); the two mixed values
+                # are fma(L,S,shared) and fma(R,S,shared), stored to ring cells 1/2
+                # by the co-issued afe0/bfe2 stores. Fields 17/27 are the un-backreferenced
+                # second literal slots (equal to 14/24 in this pinned program); the
+                # 2424/3467 sub-split is one native R-mix, so both re-derive the same
+                # bit-identical right value and port3 is unchanged after the packet.
+                # Which control word carries which operation is an assignment, not a
+                # decode. The arithmetic is computed here, not by the
+                # native_stereo_mix oracle, and linedrive_prefix_study compares it
+                # with execution of the native instructions themselves.
+                if 0x10 not in literal_values or 0x20 not in literal_values:
+                    raise ValueError('line_input_mix_store requires explicit mix literals')
+                mono, stereo = literal_values[0x10], literal_values[0x20]
+                shared = _fma(old_value(0), mono, _finite(old_value(1) * mono, 'Mix product'))
+                left_mix = _fma(old_value(0), stereo, shared)
+                right_mix = _fma(old_value(1), stereo, shared)
+                if word == 0x4822:
+                    destination, value = 2, left_mix
+                else:
+                    destination, value = 3, right_mix
             else:
                 raise ValueError('Unsupported arithmetic operation')
             next_ports[destination] = _finite(value, f'Arithmetic result at packet {offset:#x}')

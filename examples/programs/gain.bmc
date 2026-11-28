@@ -1,0 +1,5 @@
+; Stereo gain: out = in * g, g = live coefficient 0 (binary32).
+ld.p0.p4        io:16, io:17        ; p0 = L, p4 = R
+ld.p0.p3        io:16, c:0          ; p0 = L, p3 = g
+mul.p0p4.by.p3                      ; p0 *= p3, p4 *= p3
+st.p0.p4        io:18, io:19        ; out L, R

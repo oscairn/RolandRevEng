@@ -78,6 +78,10 @@ outL = (mL*post)*master
 outR = (mR*post)*master
 ```
 
+Rounding order (2026-11-20): Roland's native code computes `mL = fma(L, dry, WL*wet)`;
+the dyadic test values cannot tell this from `L*dry + WL*wet`. The native comparison on
+inexact inputs is in [bmc-shape-interpreter](bmc-shape-interpreter.md).
+
 It compares all eight final ports and every before/after port snapshot at
 packet offsets `0,10,20,34,44,54` decimal. In particular, packet34 computes the
 right mix with the old dry coefficient before loading post gain; packet44
@@ -94,6 +98,9 @@ u1 = b + (c-u0)*k
 u2 = c + (d-u1)*k
 u3 = d + (e-u2)*k
 ```
+
+Rounding order (2026-11-20): natively `u0 = a + fma(-x, k, b*k)`, likewise for u1..u3;
+see [bmc-shape-interpreter](bmc-shape-interpreter.md).
 
 All seven before/after snapshots are checked, including the newly loaded state
 input and held factor in ports1/2/3. Every write address and value is checked:

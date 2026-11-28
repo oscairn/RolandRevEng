@@ -234,7 +234,8 @@ class FragmentBoundaryTests(unittest.TestCase):
             execute_fragment(*arguments)
         self.assertEqual(arguments, before)
         program, data, coefficients, io = allpass_inputs()
-        data[1], data[5], data[7] = -1e308, 1e308, 0
+        # Native order a + fma(-x, k, b*k): b*k stays finite, the fused sum overflows.
+        data[1], data[5], data[7] = -1e308, 1e308, 1.5
         arguments = (program, data, coefficients, io); before = copy.deepcopy(arguments)
         with self.assertRaises(ValueError):
             execute_fragment(*arguments)

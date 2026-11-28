@@ -1,17 +1,21 @@
 # Roland BMC research handoff
 
+Before writing any claim, read the evidence convention in
+[bmc-mapping-status](bmc-mapping-status.md).
+
 Prepared 2026-11-11 for a fresh agent after the owner requested a low-token stopping
 point. The full objective remains incomplete: offline BMC ISA/emulation/custom
 engine tooling for Fantom-07, firmware-supported unknowns, and documented hardware
-requirements. The owner plans to obtain a Fantom-07, not a Jupiter-X.
+requirements. The owner has a Fantom-07 (custom CORE1 code has run on it since 2026-11-12).
 
-## Verified checkpoint
+## Checkpoint of 2026-11-11
 
 Research commit: `179ebee6f389cc864922db25f956dbaf20137f5b`, pushed and checked
-against the remote `main`. The later handoff commit changes documentation only.
+against the remote `main`. Handoff commit `b1f55e8` changes documentation only;
+the later standalone-consumer follow-up is described below.
 Repository: `https://github.com/oscairn/RolandRevEng`, public, MIT.
 
-- [Mapping status](bmc-mapping-status.md): 19 exact DSP sequence profiles, not a
+- [Mapping status](bmc-mapping-status.md): 19 exact DSP sequence profiles at this commit (20 since W5, 2026-11-19), not a
   complete ISA, general compiler or cycle/bit-accurate emulator.
 - [FDRV arithmetic](fdrv-cubic-waveshaping-study.md): 11 composed fragments,
   1,692 bytes, 104 packets, native-policy stereo/ring/cache replay.
@@ -24,6 +28,10 @@ Repository: `https://github.com/oscairn/RolandRevEng`, public, MIT.
 - Latest focused verification: 23 tests pass; four pure tests pass without the
   corpus, four skip. Detailed results: `local/negative-short-add/test-focused.txt`
   and `report-native.json`. No physical instrument was accessed or flashed.
+- Later [standalone9450 consumer check](max-control-consumer-study.md): 5,058
+  native floor/bias/clip/store checks, complete ring/context comparisons and eight
+  Fantom neighborhood matches. Input-port identity and coissued long effects stay
+  unproved; no profile added. Entry point: `tools/max_control_study.py`.
 
 ## Next work, in order
 
@@ -85,14 +93,15 @@ represent a functional port value.
 ## Local environment and continuation commands
 
 Project: `<repo>`.
-Use `~/.pyenv/versions/3.13.7/bin/python` and
-`PYTHONPATH=local/fantom-python:tools:tests`.
+Use the repo `.venv/bin/python` with `PYTHONPATH=tools:tests`
+(`local/fantom-python` no longer exists). Run tests against a corpus with
+`BMC_CORPUS_DIR=<corpus>`; never symlink `local/` or put a worktree inside it.
 
 ```sh
 git status --short
 git log -3 --oneline
-PYTHONPATH=local/fantom-python:tools:tests python3.13 -m unittest test_negative_short_add_study test_short_add_context_study test_header_study test_osc_bias_wrap -v
-PYTHONPATH=local/fantom-python:tools python3.13 tools/negative_short_add_study.py --core1 local/b0c1a.bin --execute-native
+PYTHONPATH=tools:tests .venv/bin/python -m unittest test_negative_short_add_study test_short_add_context_study test_header_study test_osc_bias_wrap -v
+PYTHONPATH=tools .venv/bin/python tools/negative_short_add_study.py --core1 local/b0c1a.bin --execute-native
 ```
 
 The native test requires macOS ARM64 and private executable-memory permission;

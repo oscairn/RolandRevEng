@@ -23,7 +23,7 @@ general assembler, BMC hardware driver or BMC firmware flasher.
   with matching plaintext CRCs. See [hardware results and reproduction](docs/fantom-core0-key-recovery.md).
   Recovered material and decrypted vendor binaries remain local and are not distributed.
 
-- A strict packet interpreter and constrained emitter support **19 exact sequence
+- A strict packet interpreter and constrained emitter support **20 exact sequence
   profiles**, with original oscillator/filter voice examples.
 - The complete FDRV arithmetic reference matches the pinned native callback's
   audio and persistent state in the documented tests. This is a software
@@ -38,6 +38,34 @@ Start with the [mapping status](docs/bmc-mapping-status.md),
 [semantics ledger](docs/opcode-semantics-ledger.md) and
 [research queue](docs/research-queue.md). Historical results and their original
 limitations remain in the [work log](docs/work-log.md).
+
+## Coming from the BMC instruction-set discussion
+
+For readers arriving from <https://github.com/enorrmann/roland-plugout-reveng> (Emilio Norrmann's
+SYSTEM-8 and SYSTEM-1 work, MIT License), these are the parts that bear on it:
+
+- **Tick model**: [docs/bmc-tick-model.md](docs/bmc-tick-model.md), `tools/bmc_tick.py`,
+  `tests/test_bmc_tick.py`. What one sample period does in the plug-in's model of the chip.
+- **Decoder**: [docs/bmc-isa-decoder.md](docs/bmc-isa-decoder.md), `tools/bmc_isa.py`,
+  `tests/test_bmc_isa.py`. The note lists which facts come from the external study and how each
+  was graded against our data.
+- **Class list**: [docs/fantom-instruction-classes.md](docs/fantom-instruction-classes.md) and
+  [docs/data/fantom-instruction-classes.json](docs/data/fantom-instruction-classes.json), made by
+  `tools/fantom_instruction_classes.py`: the instruction classes in the FANTOM-0 programs, with
+  packet counts, and the ones the external `asm/isa.json` does not list.
+- **Sum-mode MAC** (words `1c4b`, `1c8b`, `5d4f`, `5d8f`): "The conflicts", item (a), in
+  [docs/bmc-isa-decoder.md](docs/bmc-isa-decoder.md); the test is
+  `test_sum_mode_without_the_product_fails_our_pairs` in `tests/test_bmc_isa.py`.
+
+What "verified" means here. EXACT and native-run results are comparisons with Roland's own
+software port of the DSP in the ZENOLOGY plug-in, executed on a Mac. They are not measurements
+of the chip. None of our DSP programs has run on BMC silicon: the program loader and the
+single-step probe ([docs/fantom-core1-dsp-loader.md](docs/fantom-core1-dsp-loader.md)) were
+tested in emulation only. Of our code, only the SSH installer and the ARM diagnostics named under
+"Current status" have run on the instrument.
+
+Roland firmware and plug-in binaries are not included. The comparisons need them, so supply
+your own (see "Optional local corpus"); the tests that need them skip when they are absent.
 
 ## Quickstart without vendor artifacts
 
@@ -111,3 +139,6 @@ The research includes firmware-derived interface descriptions and instruction
 templates; this license grants only rights held by the contributors and does not
 license Roland firmware, plugin binaries, samples, ROMs or trademarks.
 See [evidence boundaries](evidence/README.md) for what is kept outside the repository.
+The class templates in `tools/bmc_isa.py` marked as external come from
+<https://github.com/enorrmann/roland-plugout-reveng> under its
+[MIT License](LICENSES/roland-plugout-reveng-MIT.txt).

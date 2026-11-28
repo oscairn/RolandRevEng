@@ -8,7 +8,7 @@ For a fresh agent, start with the [handoff checkpoint](agent-handoff.md): verifi
 state, ordered next work, local commands and an explicitly unproved mixed-header
 lead. Do not infer opcode admission from that lead.
 
-The [mapping-status inventory](bmc-mapping-status.md) distinguishes the 19 exact
+The [mapping-status inventory](bmc-mapping-status.md) distinguishes the 20 exact
 DSP profiles and complete FDRV arithmetic reference from structural parsing,
 ARM control evidence and unverified hardware. No whole-chip percentage is known.
 
@@ -102,8 +102,10 @@ route0a consumers. Host-to-CORE1 conversion and physical slot mapping remain ope
 The [OSC bias/wrap checkpoint](osc-bias-wrap-study.md) adds a strict 52-byte
 profile: authored preload plus 42 stock bytes. Its hoisted quarter, P5 multiply/FMA/
 bias/fold and old-marker store match 8,460 native cutpoints across desktop/four
-Fantom placements and three ring origins. The subset now has 19 exact sequence
-profiles; word-only or universal operation admission does not follow.
+Fantom placements and three ring origins. The subset now has 20 exact sequence
+profiles (the 20th is the LINEDRIVE input-mix/store `line_input_mix_store`,
+see [linedrive-prefix-study](linedrive-prefix-study.md)); word-only or universal
+operation admission does not follow.
 
 The [negative-bias checkpoint](negative-short-add-study.md) now verifies both
 native clip/magnitude/bias/floor/gain chains in GASSPH, GASSDLY and GAMPSIM. All
@@ -112,6 +114,11 @@ native adds per context; it now retains both. Thirteen Fantom neighborhoods matc
 after explicit resource substitution; four uses under header5e09 stay unresolved.
 No new DSP execution profile is admitted.
 
+The [standalone9450 consumer checkpoint](max-control-consumer-study.md) checks
+two native floor/bias/clip/store tails:5,058 cutpoints with whole-ring/context
+checks and eight matching Fantom neighborhoods. Incoming DSP-port identity and
+coissued long effects stay unproved; the profile count remained 19 at this checkpoint (20 since W5 admitted `line_input_mix_store`, 2026-11-19).
+
 Next establish the earlier5a/b1 operation families and ded4/maximum producer
 effects, accounting for both channel chains before binding short5d52 to an add.
 Matching constants alone cannot select between them. Another self-contained OSC
@@ -119,6 +126,17 @@ window remains an independent lead. The queued SysEx emitter, route0a consumers
 and missing peer remain separate host leads.
 Silicon precision/history, interrupt timing, entry/return and safe loading remain
 unresolved.
+
+Queue item (W4 condition/control family): **advanced 2026-11-19
+(`work/condition-decode`).** The four condition-callback anchors reproduce and
+are pinned to a precise boundary — exact width-2 producer fields
+(`1052`→`7e4`, `ae54`→`3ed4`, `7050`→`43c4`, `fe50`→`447c`) tied to native
+`CSimDSP*Routing::VSubProc` finite predicates (`abs >= 2^-32`; DSP4 `0bc3` is a
+two-input conjunction needing the `+620` mode gate), but every producer header
+(`9750/8a4e/680a/b38e`) stays family-unresolved and the `00f8` saved-continuation
+transfer semantics remain open, so **no 20th exact DSP sequence profile is
+admitted** by W4 (subset stayed 19 then (20 since W5 admitted `line_input_mix_store`, 2026-11-19)). See
+[condition-profile-study.md](condition-profile-study.md).
 
 The preceding bounded filter milestone is complete (2026-11-11): [EqVgCal](eqvg-filter-generation-study.md)
 now has native-checked formulas, Q clamping, consumer permutations and UI scaling.
@@ -249,6 +267,16 @@ source lifetime, runtime exclusion, entry and continuation remain unproved.
 Next trace SetExeMode callers and packed event/mode/start arguments to distinguish
 stock scheduler-control sequences from the unproved render CALL/RETURN semantics.
 
+Latest call/return result (2026-11-19, W6): [call/return contract](call-return-contract-study.md)
+supports but does not resolve the `0080` doubled-address reading — `0080`
+occurs once as a control word in the 75 primary render streams (5,101 packets);
+if it owns the unclaimed pool halfword `0x43c2` (assumes no padding, untested),
+that doubles to `0x8784` = terminal standalone `00f8`; `00f8` has no explicit
+operand in its standalone and `3d06` suffix forms; the five stock `SetExeMode`
+caller tuples are read from CORE1, and their being distinct from render
+CALL/RETURN is a hypothesis. Decoding a `0b02 00f8`/`0001` placeholder is checked; the saved-continuation
+register/stack/delay remains the smallest global blocker.
+
 Latest stock-control result (2026-11-11): the mute method's resolver omits capacity
 checks and its raw halfword search includes literal payloads. An exact offline
 checker covers first-match replacement, all four matching words, compact framing
@@ -361,7 +389,7 @@ worker commits, then:
 
 1. Reviews evidence and changes, rejects unproved claims, and resolves any conflicts.
 2. Integrates accepted commits into the main research checkout without force-pushing.
-3. Runs checks appropriate to merged changes. Baseline is 78 passing tests with the
+3. Runs checks appropriate to merged changes. Baseline is the full suite (`Ran 935 tests ... OK (skipped=5)`, 2026-11-20 on `bmc-integrated`; it was 78 when this was written) with the
    local corpus; clean checkouts skip dependency/corpus checks explicitly.
 4. Updates README, the main report and work log around the final findings. Rebuilds
    and verifies the Obsidian patch against saved originals; does not overwrite newer

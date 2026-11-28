@@ -20,7 +20,7 @@ LATCH, PATTERN, BOUNCE = 0x6102d330, 0x6102d340, 0x6102d380
 SOURCE = Path(__file__).with_name('fantom_core1_rom_reader.s')
 
 
-def assemble():
+def assemble(source=SOURCE, size=CODE_SIZE, defsyms=()):
     from elftools.elf.elffile import ELFFile
     names = ('arm-none-eabi-as', 'arm-none-eabi-ld', 'arm-none-eabi-objcopy')
     paths = [shutil.which(name) for name in names]
@@ -28,7 +28,8 @@ def assemble():
         raise ValueError('GNU Arm assembler, linker and objcopy are required')
     with tempfile.TemporaryDirectory(prefix='fantom-reader-') as tmp:
         obj, elf = (str(Path(tmp) / n) for n in ('reader.o', 'reader.elf'))
-        for args in ([paths[0], '-mcpu=cortex-m4', '-mthumb', str(SOURCE), '-o', obj],
+        symbols = [f'--defsym={name}={value:#x}' for name, value in defsyms]
+        for args in ([paths[0], '-mcpu=cortex-m4', '-mthumb', *symbols, str(source), '-o', obj],
                      [paths[1], f'--section-start=.entry={ENTRY:#x}',
                       f'--section-start=.text={CODE:#x}', '--entry=rom_reader', obj, '-o', elf]):
             subprocess.run(args, check=True, capture_output=True, text=True)
@@ -37,7 +38,7 @@ def assemble():
             if parsed.header.e_entry != CODE | 1:
                 raise ValueError('Wrong reader Thumb entry')
             symbols = {s.name: s.entry.st_value for s in parsed.get_section_by_name('.symtab').iter_symbols()
-                       if s.name in ('rom_reader', 'reader_entry', 'dma_trigger', 'dma_poll')}
+                       if s.name in ('rom_reader', 'reader_entry', 'dma_trigger', 'dma_poll', 'write_done', 'restore_written')}
         sections = []
         for section in ('.entry', '.text'):
             output = str(Path(tmp) / (section[1:] + '.bin'))
@@ -45,18 +46,18 @@ def assemble():
                            check=True, capture_output=True)
             sections.append(Path(output).read_bytes())
     entry, code = sections
-    if len(entry) != 10 or not 16 <= len(code) <= CODE_SIZE:
+    if len(entry) != 10 or not 16 <= len(code) <= size:
         raise ValueError('Reader exceeds its fixed patch bounds')
     return entry, code, symbols
 
 
-def patch_c1a(raw, entry, code):
+def patch_c1a(raw, entry, code, size=CODE_SIZE):
     if digest(raw) != STOCK_C1A_SHA:
         raise ValueError('Unsupported bmc0 C1A build')
     crc_offset, _ = check_flat_c1a(raw)
-    if raw[CODE_OFFSET:CODE_OFFSET + CODE_SIZE] != bytes(CODE_SIZE):
+    if raw[CODE_OFFSET:CODE_OFFSET + size] != bytes(size):
         raise ValueError('The checked ITCM padding is not zero')
-    if len(entry) != 10 or not 16 <= len(code) <= CODE_SIZE:
+    if len(entry) != 10 or not 16 <= len(code) <= size:
         raise ValueError('Invalid patch lengths')
     patched = bytearray(raw)
     patched[OFFSET:OFFSET + END - ENTRY] = bytes.fromhex('00bf') * ((END - ENTRY) // 2)
@@ -66,10 +67,10 @@ def patch_c1a(raw, entry, code):
     struct.pack_into('<I', patched, off(LATCH), 0)
     patched[off(PATTERN):off(PATTERN) + 32] = bytes.fromhex('5243534f') + bytes(range(4, 32))
     patched[off(BOUNCE):off(BOUNCE) + 128] = b'\xa5' * 128
-    patched[CODE_OFFSET:CODE_OFFSET + CODE_SIZE] = code.ljust(CODE_SIZE, b'\0')
+    patched[CODE_OFFSET:CODE_OFFSET + size] = code.ljust(size, b'\0')
     struct.pack_into('<I', patched, crc_offset, zlib.crc32(patched[:crc_offset]))
     check_flat_c1a(patched)
-    allowed = ((OFFSET, OFFSET + END - ENTRY), (CODE_OFFSET, CODE_OFFSET + CODE_SIZE),
+    allowed = ((OFFSET, OFFSET + END - ENTRY), (CODE_OFFSET, CODE_OFFSET + size),
                (crc_offset, crc_offset + 4))
     if any(a != b and not any(lo <= i < hi for lo, hi in allowed)
            for i, (a, b) in enumerate(zip(raw, patched))):

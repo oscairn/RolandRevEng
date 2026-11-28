@@ -1,7 +1,7 @@
 # OSC bias/add and signed32 fold: exact executable profile
 
 2026-11-11. `osc_bias_wrap` adds one constrained profile to the offline emitter and
-interpreter, bringing the subset to **19 exact sequence profiles**. Its 52 logical/
+interpreter, bringing the subset to **19 exact sequence profiles** (now 20 with the LINEDRIVE input-mix profile). Its 52 logical/
 stored bytes comprise a 10-byte authored preload and 42 stock bytes at OSC
 `264..28e`. The body matches the desktop program and all four checked Fantom OSC
 placements. **8,460 native cutpoint comparisons pass**, including whole-ring

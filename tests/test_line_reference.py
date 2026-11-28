@@ -26,12 +26,14 @@ class ReferencePipelineTests(unittest.TestCase):
                 previous_q[channel] = reference['smoothed']
                 k = reference['factor']
                 h0, h1, h2, h3, h4 = histories[channel]
-                y0 = h0 + (h1-value)*k
-                y1 = h1 + (h2-y0)*k
-                y2 = h2 + (h3-y1)*k
-                y3 = h3 + (h4-y2)*k
+                # Roland's native order (tests/test_bmc_interp.py NativeKernels): a + fma(-x, k, b*k),
+                # and the dry/wet tail fma(L, dry, W*wet).
+                y0 = h0 + math.fma(-value, k, h1*k)
+                y1 = h1 + math.fma(-y0, k, h2*k)
+                y2 = h2 + math.fma(-y1, k, h3*k)
+                y3 = h3 + math.fma(-y2, k, h4*k)
                 histories[channel] = [value, y0, y1, y2, y3]
-                output.append(value*0.5 + y3*0.5)
+                output.append(math.fma(value, 0.5, y3*0.5))
             expected.append(tuple(output))
         self.assertEqual(rows, expected)
         self.assertEqual(info['final_origin'], 8)

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import sys
 
-from bmc_dsp import assemble, packets, swap_words
+from bmc_dsp import assemble, encode_literal, literal, packets, swap_words
 
 
 DEFAULT_INPUT_ADDRESSES = (0x2016, 0x2017)
@@ -32,6 +32,35 @@ def assemble_stereo_input(spec):
             or spec['kind'] != 'stereo_input'):
         raise ValueError('Expected stereo_input and input_addresses')
     return assemble([[0x1e05, 0x0fe0, 0x1fe2, *input_pair(spec['input_addresses'])]])
+
+
+def assemble_line_input_mix_store(spec):
+    """Exact LINEDRIVE 004..038 input-mix/store fragment (native 2df884..2df8e4).
+
+    Emits the stereo input packet, the 4822/1940 mono-mix, the 2424/3467 stereo-mix
+    and the co-issued store/coefficient-load packet. The mix literal defaults are the
+    pinned field14=0, field24=1 values (M/S constructor records at object 0x58/0x78);
+    supply mono/stereo to encode different live mix literals (still width-3, and the
+    interpreter's native_literals policy must agree).
+    """
+    if (not isinstance(spec, dict) or spec.get('kind') != 'line_input_mix_store'
+            or set(spec) - {'kind', 'input_addresses', 'mono', 'stereo'}):
+        raise ValueError('Expected line_input_mix_store with input_addresses')
+    left, right = input_pair(spec['input_addresses'])
+    mono = float(spec.get('mono', 0.0))
+    stereo = float(spec.get('stereo', 1.0))
+    m = encode_literal(mono, 3)      # [m0,m1,m2] field14 (M)
+    s = encode_literal(stereo, 3)    # [s0,s1,s2] field24 (S)
+    # width-3 fields span a word pair: words [w3,w4,w5] hold field14=[w3h,w3l,w4h],
+    # field17=[w4l,w5h,w5l]; [c,d,e] hold field24=[ch,cl,dh], field27=[dl,eh,el].
+    return assemble([
+        [0x1e05, 0x0fe0, 0x1fe2, left, right],
+        [0x0806, 0x4822, 0x1940,
+         (m[0] << 8) | m[1], (m[2] << 8) | m[0], (m[1] << 8) | m[2]],
+        [0x1008, 0x2424, 0x3467, 0x0004, 0x0004,
+         (s[0] << 8) | s[1], (s[2] << 8) | s[0], (s[1] << 8) | s[2]],
+        [0x3e07, 0xafe0, 0xbfe2, 0x5fe4, 0x0001, 0x0002, 0xc002],
+    ])
 
 
 def assemble_coefficient_shift4(spec):
@@ -552,6 +581,8 @@ def assemble_fragment(spec):
         raise ValueError('Expected a JSON object')
     if spec.get('kind') == 'stereo_input':
         return assemble_stereo_input(spec)
+    if spec.get('kind') == 'line_input_mix_store':
+        return assemble_line_input_mix_store(spec)
     if spec.get('kind') == 'coefficient_shift4':
         return assemble_coefficient_shift4(spec)
     if spec.get('kind') == 'allpass4':
@@ -590,6 +621,13 @@ def assemble_fragment(spec):
 def disassemble_fragment(stream):
     if len(stream)==52:
         rows=[words for _,words in packets(stream)]
+        if [len(row)for row in rows]==[5,6,8,7]:
+            from bmc_dsp import literal
+            spec=dict(kind='line_input_mix_store', input_addresses=list(rows[0][3:5]),
+                      mono=literal(stream[0x10:0x13]), stereo=literal(stream[0x20:0x23]))
+            if assemble_line_input_mix_store(spec)!=stream:
+                raise ValueError('Unsupported line-input mix/store controls, literals or inputs')
+            return spec
         if [len(row)for row in rows]!=[5,7,4,3,2,5]:
             raise ValueError('Not an exact OSC bias/wrap profile')
         spec=dict(kind='osc_bias_wrap',sources=[rows[0][3],rows[1][6],rows[0][4]],
