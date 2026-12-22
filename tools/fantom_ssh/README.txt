@@ -1,9 +1,11 @@
 OSCAIRN FANTOM-0 PERSISTENT SSH INSTALLER
 Experimental development tool; not affiliated with Roland.
 
-REQUIRES ROLAND SYSTEM VERSION 1.08 BEFORE INSTALLATION.
-Check MENU -> SYSTEM -> INFO first. This package does not upgrade the keyboard
-to 1.08. Other system versions are not supported by this installer.
+REQUIRES ROLAND SYSTEM VERSION 1.08 OR 1.50 BEFORE INSTALLATION.
+Check MENU -> SYSTEM -> INFO first. This package does not change the system
+version. Other system versions are not supported by this installer. Hardware
+installation was verified on 1.08; on 1.50 it was tested only in a container
+with the real 1.50 application files, not yet on a keyboard.
 
 IMPORTANT: After Update (board1) End, power OFF, remove the drive and reboot
 normally. DO NOT plug this drive into EXT DEVICE for board2. There is no board2
@@ -11,8 +13,8 @@ payload in this SSH-only package.
 
 WHAT YOU NEED
 
-- A Fantom-07 running the shared Fantom-0 v1.08 application. The application
-  hash is checked before installation. Fantom-06/08 have not been hardware-tested.
+- A Fantom-07 running the shared Fantom-0 v1.08 or v1.50 application. The
+  application hash is checked before installation. Fantom-06/08 have not been hardware-tested.
 - A Fantom-formatted USB flash drive. Back up files before formatting a drive.
 - A USB Ethernet adapter and a connection to your computer's local network.
   The adapter tested on the keyboard is a Realtek RTL8153. A hub is optional.

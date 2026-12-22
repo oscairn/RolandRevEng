@@ -15,7 +15,7 @@ general assembler, BMC hardware driver or BMC firmware flasher.
   including automatic access after reboot. The [SSH-only installer](docs/fantom-persistent-ssh-update.md)
   accepts a reader-supplied public key and leaves BMC firmware unchanged.
   [Download the package](packages/fantom-07-persistent-ssh-update.zip) and follow
-  the [instructions](tools/fantom_ssh/README.txt): **install Roland 1.08 first**;
+  the [instructions](tools/fantom_ssh/README.txt): **install Roland 1.08 or 1.50 first**;
   after board1 End, reboot normally and **do not move the drive to EXT DEVICE**.
 
 - Custom CORE1 ARM diagnostics now execute on the Fantom-07 with USB MIDI replies.

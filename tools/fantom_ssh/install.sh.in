@@ -26,7 +26,10 @@ case "${2:-}" in
 esac
 test -f "$ROOT/home/root/mi078" || fail 'Fantom mi078 application not found'
 ACTUAL=$(sha256sum "$ROOT/home/root/mi078")
-test "${ACTUAL%% *}" = '@APP_SHA@' || fail 'Requires the verified Fantom-0 v1.08 application'
+case "${ACTUAL%% *}" in
+  @APP_SHAS@) ;;
+  *) fail 'Requires the verified Fantom-0 v1.08 or v1.50 application';;
+esac
 STATE="$ROOT/home/root/.oscairn-ssh"
 for DIR in "$STATE" "$ROOT/home/root/bin" "$ROOT/etc/systemd/system" "$ROOT/etc/udev/rules.d"; do
     test ! -L "$DIR" || fail "Refusing symlink directory: $DIR"

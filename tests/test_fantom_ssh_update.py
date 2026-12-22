@@ -38,10 +38,24 @@ class InstallerTests(unittest.TestCase):
 
     def test_syntax_and_unmodified_usb_gadget(self):
         subprocess.run(['/bin/sh', '-n', str(self.path)], check=True)
-        self.assertNotIn('@APP_SHA@', self.script)
+        self.assertNotIn('@APP_SHAS@', self.script)
         self.assertNotIn('ttyGS', self.script)
         self.assertNotIn('modprobe', self.script)
         self.assertNotIn('fdisk', self.script)
+
+    def test_application_check_accepts_only_pinned_versions(self):
+        start = self.script.index('case "${ACTUAL%% *}" in')
+        check = self.script[start:self.script.index('esac', start) + 4]
+        fail = "fail() { printf '%s\\n' \"$*\" >&2; exit 1; }\n"
+        for version, digest in package.APP_SHAS.items():
+            with self.subTest(version=version):
+                result = subprocess.run(['/bin/sh', '-c', fail + check, 'sh'],
+                                        env={'ACTUAL': digest + '  mi078'}, capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+        result = subprocess.run(['/bin/sh', '-c', fail + check, 'sh'],
+                                env={'ACTUAL': '0' * 64 + '  mi078'}, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('v1.08 or v1.50 application', result.stderr)
 
     def test_missing_key_fails_before_target_changes(self):
         result = self.run_installer(None)

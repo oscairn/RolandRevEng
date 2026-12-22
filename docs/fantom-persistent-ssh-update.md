@@ -11,14 +11,15 @@ live GnuPG 1.4.7 decryption/installation checks also passed.
 was tested on one FANTOM-07 only; the FANTOM-06 and FANTOM-08 are untested. No
 removal procedure is documented yet.
 
-**Requirements.** System version 1.08, a USB flash drive, and a USB Ethernet
+**Requirements.** System version 1.08 or 1.50, a USB flash drive, and a USB Ethernet
 adapter. The only adapter verified is the Realtek RTL8153; other adapters are
 untested. Generate an Ed25519 key on your computer; the README covers key
 generation, drive preparation, installation, connecting and reinstalling.
 
 Download the [key-free installer ZIP](../packages/fantom-07-persistent-ssh-update.zip).
 User instructions are in the package's [README.txt](../tools/fantom_ssh/README.txt).
-The keyboard must already run Roland system version **1.08**. After board1 End,
+The keyboard must already run Roland system version **1.08 or 1.50** (1.50 is
+not yet hardware-tested; see below). After board1 End,
 power off, remove the drive and reboot normally; **do not insert the drive into
 EXT DEVICE for board2**. This package does not perform a full firmware upgrade.
 The revised package also removes the exact earlier Oscairn popup startup block;
@@ -40,8 +41,8 @@ an Ed25519 key on their computer and adds only its .pub file to the USB root as
 `FANTOM_SSH_AUTHORIZED_KEYS`. Missing, private, malformed or oversized key files
 are rejected before Linux target files are changed. Multiple plain Ed25519 keys
 are supported; authorized_keys options, certificates and other algorithms are not.
-The installer verifies the external binary's SHA256 and the installed v1.08
-mi078 SHA256 before writing.
+The installer verifies the external binary's SHA256 and that the installed mi078
+SHA256 is the v1.08 or v1.50 build before writing.
 
 This is an SSH-only installer: remove old `_DATA_FNTM0` and `FNTM0_UPA.BIN` from
 the USB root. It does not include or update BMC firmware, the application, factory
@@ -88,6 +89,26 @@ been tested.
 This is USB Ethernet/LAN SSH, not USB TO COMPUTER serial access. The adapter
 used in hardware testing is the RTL8153 on eth1. Interface/IP names are not
 hardcoded in the service.
+
+## System Program 1.50
+
+2026-12-22. Roland's FANTOM-06/07/08 System Program 1.50
+(`fantom060708_sys_v150.zip`, SHA-256
+`397447e8de57a85f53733b67962ee0a1da8143c1b95535ced70a7aaca041b78e`) ships a new
+`mi078`, SHA-256 `42f2cba0034447e69d944a068f3ed7e79de996632115b92c5ed65d32f2ae1c7f`.
+The installer accepts it beside the v1.08 build (`APP_SHAS` in
+`tools/build_fantom_ssh_update.py`); any other application is refused before any
+target write. The stock `go.sh` in 1.50 has the same bytes as in 1.08, so the popup
+cleanup leaves it alone, as before.
+
+Checked so far: the unit tests (eleven, including one that runs the rendered
+application check against both pinned hashes and a wrong one), and the rendered
+installer with the real Dropbear binary in a disposable ARM64 Alpine container
+with no network, against a mounted root holding the 1.50 `mi078` and `go.sh`:
+INSTALL OK, a repeat install OK, the expected six files written, `mi078` and `go.sh`
+unchanged. The same run on the 1.08 files also passed; a wrong `mi078` failed with
+nothing written. **Not yet done:** installing through the board1 screen of a 1.50
+keyboard and logging in after a reboot.
 
 ## Build and checks
 
