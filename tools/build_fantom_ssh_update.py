@@ -8,7 +8,11 @@ import subprocess
 import tempfile
 
 ASSETS = Path(__file__).with_name('fantom_ssh')
-APP_SHA = '90515931ab039e926fea9cd1b237e341d4097002dcb119674eed7df00f3d9bb7'
+# mi078 of the Roland System Programs the installer accepts (the shared FANTOM-06/07/08 package).
+APP_SHAS = {
+    '1.08': '90515931ab039e926fea9cd1b237e341d4097002dcb119674eed7df00f3d9bb7',
+    '1.50': '42f2cba0034447e69d944a068f3ed7e79de996632115b92c5ed65d32f2ae1c7f',
+}
 DROPBEAR_SHA = '3b026dc09825a16ce2fab96d41f30429b538924081a2aa72de2ac5bbff0573c8'
 POPUP_SHA = '36b4fc75965f736f5254db6f1dc53706e0a0395cbbfac9021c4a20c3caa1bd45'
 CLEAN_GO_SHA = 'a9ad448d6b24a326cb8520ce0a4e486d290fd8f435a814f1b3f19a7c8c63bfe4'
@@ -22,7 +26,7 @@ def render_installer(binary):
     cleanup = cleanup.replace('@POPUP_SHA@', POPUP_SHA).replace('@CLEAN_GO_SHA@', CLEAN_GO_SHA)
     script = (ASSETS / 'install.sh.in').read_text()
     for marker, text in {
-        'DROPBEAR_SHA': digest, 'APP_SHA': APP_SHA,
+        'DROPBEAR_SHA': digest, 'APP_SHAS': '|'.join(APP_SHAS.values()),
         'POPUP_CLEANUP': cleanup.rstrip(),
         'START': (ASSETS / 'start.sh').read_text().rstrip(),
         'SERVICE': (ASSETS / 'oscairn-ssh@.service').read_text().rstrip(),

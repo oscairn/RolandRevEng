@@ -7,7 +7,9 @@ import subprocess
 import tempfile
 
 from build_fantom_core1_marker import STOCK_UPA_SHA, digest, read_upa
-from build_fantom_ssh_update import APP_SHA, DROPBEAR_SHA
+from build_fantom_ssh_update import APP_SHAS, DROPBEAR_SHA
+
+APP_SHA = APP_SHAS['1.08']  # the kit pairs with and restores stock v1.08 BMC firmware
 
 MARKER_UPA_SHA = '598a1a2be7db21461adadbd37eda4d7411aae480992f6d8f42b24dc097dd03e1'
 ASSETS = Path(__file__).parent
